@@ -18,11 +18,11 @@ class HighPriorityScreen extends StatelessWidget {
         child: controller.isLoading
             ? Center(child: CircularProgressIndicator())
             : Consumer<TasksController>(
-          builder: (BuildContext context, value, Widget? child) {
+          builder: (BuildContext context, valueController, Widget? child) {
             return TaskListWidget(
-              tasks: value.highPriorityTasks,
+              tasks: valueController.highPriorityTasks,
               onTap: (value, index) async {
-                controller.doneHighPriorityTask(value, index);
+                controller.doneTask(value, valueController.highPriorityTasks[index!].id);
               },
               emptyMessage: 'No Task Found',
               onDelete: (int? id) {

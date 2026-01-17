@@ -12,7 +12,11 @@ class HighPriorityTasksWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<TasksController>(
-      builder: (BuildContext context, TasksController controller, Widget? child) {
+      builder: (
+        BuildContext context,
+        TasksController controller,
+        Widget? child,
+      ) {
         final tasksList = controller.tasks;
 
         return Container(
@@ -41,33 +45,44 @@ class HighPriorityTasksWidget extends StatelessWidget {
                     ListView.builder(
                       physics: NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount: tasksList.reversed.where((e) => e.isHighPriority).length > 4
-                          ? 4
-                          : tasksList.reversed.where((e) => e.isHighPriority).length,
+                      itemCount:
+                          tasksList.reversed
+                                      .where((e) => e.isHighPriority)
+                                      .length >
+                                  4
+                              ? 4
+                              : tasksList.reversed
+                                  .where((e) => e.isHighPriority)
+                                  .length,
                       itemBuilder: (BuildContext context, int index) {
-                        final task = tasksList.reversed.where((e) => e.isHighPriority).toList()[index];
+                        final task =
+                            tasksList.reversed
+                                .where((e) => e.isHighPriority)
+                                .toList()[index];
                         return Row(
                           children: [
                             CustomCheckBox(
                               value: task.isDone,
                               onChanged: (bool? value) {
-                                final index = tasksList.indexWhere((e) => e.id == task.id);
-                                controller.doneHighPriorityTask(value, index);
+                                controller.doneTask(value, task.id);
                               },
                             ),
                             Flexible(
                               child: Text(
                                 task.taskName,
-                                style: task.isDone
-                                    ? Theme.of(context).textTheme.titleLarge
-                                    : Theme.of(context).textTheme.titleMedium,
+                                style:
+                                    task.isDone
+                                        ? Theme.of(context).textTheme.titleLarge
+                                        : Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
                                 maxLines: 1,
                               ),
                             ),
                           ],
                         );
                       },
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -93,7 +108,10 @@ class HighPriorityTasksWidget extends StatelessWidget {
                       color: Theme.of(context).colorScheme.primaryContainer,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: ThemeController.isDark() ? Color(0xFF6E6E6E) : Color(0xFFD1DAD6),
+                        color:
+                            ThemeController.isDark()
+                                ? Color(0xFF6E6E6E)
+                                : Color(0xFFD1DAD6),
                       ),
                     ),
                     child: CustomSvgPicture(
